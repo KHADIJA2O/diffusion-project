@@ -1,0 +1,11 @@
+torch
+torchvision
+numpy
+matplotlib
+pyyaml
+tqdm
+gradio
+torchmetrics[image]
+torch-fidelity
+lpips
+tensorboard

@@ -1,0 +1,7 @@
+data:
+  classes: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  subset_size: null
+train:
+  epochs: 60
+paths:
+  experiment_name: ddpm_full

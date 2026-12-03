@@ -1,0 +1,7 @@
+data:
+  classes: [0, 1, 7]
+  subset_size: 10000
+train:
+  epochs: 20
+paths:
+  experiment_name: ddpm_small

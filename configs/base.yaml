@@ -1,0 +1,63 @@
+# ============================================================
+# Configuration de base : Projet 4, Diffusion (Fashion-MNIST)
+# Les autres configs (ddpm_small, ddpm_full) ne redéfinissent
+# que les paramètres qui changent.
+# ============================================================
+
+seed: 42
+device: auto              # auto = GPU si disponible, sinon CPU
+
+# ---------------- Données ----------------
+data:
+  name: fashion_mnist
+  root: data              # dossier de téléchargement (ignoré par Git)
+  image_size: 28
+  channels: 1             # niveaux de gris
+  num_classes: 10         # nombre total de classes de Fashion-MNIST
+  classes: [0, 1, 7, 8, 9]   # classes utilisées (voir légende plus bas)
+  subset_size: 20000      # nombre d'images d'entraînement (null = tout garder)
+  num_workers: 2
+
+# ---------------- Modèle (U-Net compact) ----------------
+model:
+  base_channels: 64       # réduire à 32 si la VRAM est trop juste
+  channel_mults: [1, 2, 2]   # 3 niveaux de résolution : 28, 14, 7
+  num_res_blocks: 2
+  time_emb_dim: 128
+  class_conditional: true    # conditionnement par classe
+  label_dropout: 0.1         # proba de masquer la classe (guidance sans classifieur)
+
+# ---------------- Diffusion ----------------
+diffusion:
+  timesteps: 1000
+  beta_schedule: linear   # linear ou cosine
+  beta_start: 1.0e-4
+  beta_end: 0.02
+
+# ---------------- Entraînement ----------------
+train:
+  batch_size: 128
+  epochs: 50
+  lr: 2.0e-4
+  weight_decay: 0.0
+  grad_clip: 1.0
+  mixed_precision: true   # torch.autocast, économise la VRAM
+  ema_decay: 0.999        # moyenne mobile des poids, améliore la qualité des échantillons
+  log_every: 100          # affichage de la perte toutes les N itérations
+  save_every: 5           # checkpoint toutes les N époques
+  sample_every: 5         # échantillons de contrôle toutes les N époques
+
+# ---------------- Sorties ----------------
+paths:
+  checkpoints: checkpoints   # ignoré par Git, à copier sur Drive
+  results: results
+  experiment_name: ddpm_base # sert à nommer checkpoints et résultats
+
+# ---------------- Échantillonnage (par défaut) ----------------
+sampling:
+  num_samples: 64
+  guidance_scale: 0.0
+
+# Légende des classes Fashion-MNIST :
+# 0 T-shirt, 1 Pantalon, 2 Pull, 3 Robe, 4 Manteau,
+# 5 Sandale, 6 Chemise, 7 Basket, 8 Sac, 9 Bottine

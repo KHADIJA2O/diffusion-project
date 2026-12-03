@@ -1,0 +1,13 @@
+data/*
+!data/download.py
+!data/DATASET_CARD.md
+*.pt
+*.pth
+*.ckpt
+checkpoints/
+wandb/
+runs/
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.env
