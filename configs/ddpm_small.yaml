@@ -1,7 +1,9 @@
+# configs/ddpm_small.yaml : test rapide (3 classes, 10 000 images) pour valider que le modèle apprend
 data:
-  classes: [0, 1, 7]
+  classes: [0, 1, 7]          # T-shirt, pantalon, basket : bien distincts
   subset_size: 10000
 train:
-  epochs: 20
+  epochs: 40                  # 40 x 78 = 3 120 itérations
+  ema_decay: 0.99             # EMA rapide, adaptée à un entraînement court
 paths:
   experiment_name: ddpm_small
