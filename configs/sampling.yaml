@@ -1,0 +1,22 @@
+# configs/sampling.yaml : parametres de la partie B (sampling DDPM / DDIM / guidance)
+# Ce fichier est fusionne avec configs/base.yaml par src.utils.load_config.
+# Il ne modifie ni l'entrainement ni les configs de la partie A.
+
+data:
+  classes: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+paths:
+  experiment_name: ddpm_full
+  checkpoint: checkpoints/ddpm_full/last.pt
+
+sampling:
+  sampler: ddim              # ddpm ou ddim
+  num_samples_per_class: 8
+  ddpm_steps: 1000           # DDPM utilise tous les pas d'entrainement
+  ddim_steps: [250, 100, 50, 20, 10]
+  eta: 0.0                   # 0 = DDIM deterministe
+  guidance_scale: 1.0        # 0 = conditionnel simple ; plus grand = classe plus forte
+  guidance_scales: [0.0, 1.0, 3.0, 5.0]
+  use_ema: true              # poids EMA du checkpoint, meilleure qualite
+  seed: 42
+  output_dir: results/sampling

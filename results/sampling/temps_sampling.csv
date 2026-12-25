@@ -1,0 +1,7 @@
+methode,secondes,images
+DDPM 1000 pas,980.55,20
+DDIM 250 pas,253.94,20
+DDIM 100 pas,100.15,20
+DDIM 50 pas,50.16,20
+DDIM 20 pas,19.6,20
+DDIM 10 pas,10.27,20
