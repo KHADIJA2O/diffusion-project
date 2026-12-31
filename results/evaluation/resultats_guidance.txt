@@ -1,0 +1,4 @@
+{'guidance': 0.0, 'accuracy': 100.0, 'confidence': 80.49731254577637, 'time': 2.133183002471924}
+{'guidance': 1.0, 'accuracy': 100.0, 'confidence': 99.28834438323975, 'time': 4.990217447280884}
+{'guidance': 3.0, 'accuracy': 0.0, 'confidence': 55.11103272438049, 'time': 2.616690158843994}
+{'guidance': 5.0, 'accuracy': 0.0, 'confidence': 89.62464332580566, 'time': 3.2227566242218018}
